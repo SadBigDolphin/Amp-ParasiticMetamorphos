@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Amp-Parasitic Metamorphos",
+  "version": "0.1.0",
+  "kind": "effect",
+  "parameters": [
+    {
+      "id": "gain",
+      "name": "Gain",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 6,
+      "description": "Increase preamp drive."
+    },
+    {
+      "id": "bass",
+      "name": "Bass",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 5.5,
+      "description": "Increase bass in the tone stack."
+    },
+    {
+      "id": "middle",
+      "name": "Middle",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 3.8,
+      "description": "Increase midrange body."
+    },
+    {
+      "id": "treble",
+      "name": "Treble",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 5.8,
+      "description": "Increase treble."
+    },
+    {
+      "id": "presence",
+      "name": "Presence",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 5.5,
+      "description": "Increase power amp high frequency response."
+    },
+    {
+      "id": "depth",
+      "name": "Depth",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 7,
+      "description": "Raise speaker resonance."
+    },
+    {
+      "id": "master",
+      "name": "Master",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 4,
+      "description": "Drive the power stage harder."
+    },
+    {
+      "id": "tight",
+      "name": "Tight",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 7.5,
+      "description": "Reduce bass before clipping."
+    },
+    {
+      "id": "flesh",
+      "name": "Flesh",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 7.5,
+      "description": "Feed more low mids into saturation."
+    },
+    {
+      "id": "guts",
+      "name": "Guts",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 6.5,
+      "description": "Emphasise the low mid growl."
+    },
+    {
+      "id": "teeth",
+      "name": "Teeth",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 7,
+      "description": "Increase pick attack and clipping hardness."
+    },
+    {
+      "id": "viscosity",
+      "name": "Viscosity",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 5.5,
+      "description": "Slow bias recovery."
+    },
+    {
+      "id": "damping",
+      "name": "Damping",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 8,
+      "description": "Shorten low frequency resonance."
+    },
+    {
+      "id": "channel",
+      "name": "Channel",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "PARASITE",
+        "ANOMALY",
+        "EXCISION"
+      ],
+      "description": "Switch voicing without moving the controls."
+    },
+    {
+      "id": "rectifier",
+      "name": "Rectifier",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "DIODE",
+        "TUBE"
+      ],
+      "description": "Tube increases sag and recovery time."
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "type": "choice",
+      "default": 2,
+      "choices": [
+        "50 W",
+        "100 W",
+        "150 W"
+      ],
+      "description": "Increase power stage headroom."
+    },
+    {
+      "id": "inputTrim",
+      "name": "Input Trim",
+      "type": "float",
+      "min": -24,
+      "max": 24,
+      "step": 0.1,
+      "unit": "dB",
+      "skew": 1,
+      "default": 0,
+      "description": "Adjust the level before detection and drive."
+    },
+    {
+      "id": "outputTrim",
+      "name": "Output Trim",
+      "type": "float",
+      "min": -36,
+      "max": 12,
+      "step": 0.1,
+      "unit": "dB",
+      "skew": 1,
+      "default": 0,
+      "description": "Adjust the processed output level."
+    },
+    {
+      "id": "bypass",
+      "name": "Bypass",
+      "type": "bool",
+      "default": false,
+      "description": "Pass latency compensated dry audio."
+    },
+    {
+      "id": "dynamicTight",
+      "name": "Dynamic Tight",
+      "type": "bool",
+      "default": false,
+      "description": "Reduce bass on heavy attacks and control resonance buildup."
+    },
+    {
+      "id": "quality",
+      "name": "Oversampling",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "4x",
+        "8x"
+      ],
+      "description": "Oversampling for the nonlinear stages."
+    },
+    {
+      "id": "gateOn",
+      "name": "Gate Enabled",
+      "type": "bool",
+      "default": false,
+      "description": "Detect dry audio and attenuate before the cabinet."
+    },
+    {
+      "id": "threshold",
+      "name": "Gate Threshold",
+      "type": "float",
+      "min": -90,
+      "max": -15,
+      "step": 0.1,
+      "unit": "dB",
+      "skew": 1,
+      "default": -55,
+      "description": "Raise the opening threshold."
+    },
+    {
+      "id": "attack",
+      "name": "Gate Attack",
+      "type": "float",
+      "min": 0.1,
+      "max": 20,
+      "step": 0.1,
+      "unit": "ms",
+      "skew": 0.45,
+      "default": 0.5,
+      "description": "Increase opening time."
+    },
+    {
+      "id": "hold",
+      "name": "Gate Hold",
+      "type": "float",
+      "min": 0,
+      "max": 250,
+      "step": 1,
+      "unit": "ms",
+      "skew": 1,
+      "default": 32,
+      "description": "Wait longer before closing."
+    },
+    {
+      "id": "release",
+      "name": "Gate Release",
+      "type": "float",
+      "min": 5,
+      "max": 600,
+      "step": 1,
+      "unit": "ms",
+      "skew": 0.5,
+      "default": 75,
+      "description": "Slow down attenuation."
+    },
+    {
+      "id": "boostOn",
+      "name": "Inoculator Enabled",
+      "type": "bool",
+      "default": true,
+      "description": "Enable the boost pedal."
+    },
+    {
+      "id": "boostType",
+      "name": "Inoculator Mode",
+      "type": "choice",
+      "default": 1,
+      "choices": [
+        "CLASSIC",
+        "MODERN",
+        "SERRATED"
+      ],
+      "description": "Select the drive and clipping character."
+    },
+    {
+      "id": "drive",
+      "name": "Inoculator Drive",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 0.5,
+      "description": "Add clipping in the boost."
+    },
+    {
+      "id": "tone",
+      "name": "Inoculator Tone",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 5.5,
+      "description": "Brighten the boost."
+    },
+    {
+      "id": "level",
+      "name": "Inoculator Level",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 8.5,
+      "description": "Push more level into the preamp."
+    },
+    {
+      "id": "cabMode",
+      "name": "Cabinet Mode",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "BUILT-IN",
+        "USER IR",
+        "BYPASS"
+      ],
+      "description": "User IR replaces both microphones. With no IR loaded the built-in cabinet is used."
+    },
+    {
+      "id": "cabType",
+      "name": "Cabinet Model",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "PARASITE OS 412",
+        "ANOMALY OS 412",
+        "HYBRID OS 412",
+        "EXCISION 412"
+      ],
+      "description": "Select the cabinet resonance and voicing."
+    },
+    {
+      "id": "micA",
+      "name": "Mic A",
+      "type": "choice",
+      "default": 0,
+      "choices": [
+        "D57",
+        "D421",
+        "R121",
+        "D906"
+      ],
+      "description": "Select microphone response."
+    },
+    {
+      "id": "positionA",
+      "name": "Mic A Position",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 3,
+      "description": "Move from bright cap to dark cone edge."
+    },
+    {
+      "id": "distanceA",
+      "name": "Mic A Distance",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 1,
+      "description": "Reduce proximity effect and direct treble."
+    },
+    {
+      "id": "micB",
+      "name": "Mic B",
+      "type": "choice",
+      "default": 1,
+      "choices": [
+        "D57",
+        "D421",
+        "R121",
+        "D906"
+      ],
+      "description": "Select microphone response."
+    },
+    {
+      "id": "positionB",
+      "name": "Mic B Position",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 5,
+      "description": "Move from bright cap to dark cone edge."
+    },
+    {
+      "id": "distanceB",
+      "name": "Mic B Distance",
+      "type": "float",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "unit": "",
+      "skew": 1,
+      "default": 2,
+      "description": "Reduce proximity effect and direct treble."
+    },
+    {
+      "id": "blend",
+      "name": "Mic Blend",
+      "type": "float",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "% B",
+      "skew": 1,
+      "default": 40,
+      "description": "Raise microphone B and reduce microphone A."
+    },
+    {
+      "id": "eqOn",
+      "name": "Post EQ Enabled",
+      "type": "bool",
+      "default": true,
+      "description": "Enable high and low cut after the cabinet."
+    },
+    {
+      "id": "lowCut",
+      "name": "Low Cut",
+      "type": "float",
+      "min": 20,
+      "max": 400,
+      "step": 1,
+      "unit": "Hz",
+      "skew": 0.5,
+      "default": 65,
+      "description": "Remove more lows."
+    },
+    {
+      "id": "highCut",
+      "name": "High Cut",
+      "type": "float",
+      "min": 2500,
+      "max": 20000,
+      "step": 10,
+      "unit": "Hz",
+      "skew": 0.65,
+      "default": 9500,
+      "description": "Retain more highs."
+    },
+    {"id":"oversamplingEnabled","name":"Oversampling Enabled","type":"bool","default":false,"description":"Off runs nonlinear stages at host rate. On uses the selected 4x or 8x factor."}
+  ]
+}

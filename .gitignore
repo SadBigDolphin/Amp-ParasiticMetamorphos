@@ -1,0 +1,8 @@
+/build/
+/JUCE/
+/.vs/
+*.user
+*.suo
+*.vst3
+*.zip
+.DS_Store
